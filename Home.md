@@ -144,44 +144,65 @@ We are going to change the order of the execution of the environment variables, 
  ![33](https://user-images.githubusercontent.com/51175101/59079135-dbcbe700-88a7-11e9-80b1-c5a23a10321f.png)
 
 It should look like this:
+![34](https://user-images.githubusercontent.com/51175101/59083004-33278280-88bb-11e9-9620-4ecc364ab7a3.png)
+
 
 Click on accept in all windows and reopen visual studio code.
+![35](https://user-images.githubusercontent.com/51175101/59083049-5c481300-88bb-11e9-9a64-a020bc1d1425.png)
  
 Being in the project route let's run the server again   cd bin   after rails server
+![36](https://user-images.githubusercontent.com/51175101/59083065-7255d380-88bb-11e9-8d5d-82ffd3064e43.png)
  
 If everything went well the server had to have started and is listening by port 3000
- 
+![37](https://user-images.githubusercontent.com/51175101/59083081-7f72c280-88bb-11e9-918b-e3d1e5528581.png)
 
 If you have this page in the browser it is because the installation and configuration of the sqllite gem was successful.
  
 You can stop the server by pressing Ctrl + c
+
 10.	let's use the mvc pattern we should start by creating the model Let's create a model called user with the fields name, age, phone, email, city. For that we are going to execute the following command (the model must be named in singular and in English so that rails can pluralize it when creating the table in the database).
+
 rails generate model user name:string phone:string email:string 
+
 if everything went well it should show up like this
- 
+![38](https://user-images.githubusercontent.com/51175101/59083129-aaf5ad00-88bb-11e9-993f-df003ba0c188.png)
+
 With this we have created a migration in the db/migrate folder of the project:
- 
+ ![39](https://user-images.githubusercontent.com/51175101/59083161-dbd5e200-88bb-11e9-91c7-ebc13db29d09.png)
+
 We are going to make the migration effective by executing the following command
+
 rake db: migrate
+
 The output should be:
- 
+ ![40](https://user-images.githubusercontent.com/51175101/59083182-f60fc000-88bb-11e9-8a68-52bffe7219e5.png)
+
 We will confirm if the migration was successful.
+
 we go to the app folder then to the models folder and we will find our user model
- 
+ ![41](https://user-images.githubusercontent.com/51175101/59083202-07f16300-88bc-11e9-90a1-1d6fb9640392.png)
+
 With this we have already created our first and additional table we have our model
+
 Rails created us the user.rb class within the app / models folder that corresponds to our model and although it seems to be empty when using applicationrecord (inherits from that class) is associated with our users table (eye the table was created in plural, although we have created our model in the singular) that we previously created
+
 11.	we are going to create a controller that allows us to obtain the data of the User model and show them in a view.
+
 To add a driver we execute the following command in the terminal:
+
 rails generate controller Usuarios index
+
 in this case Usuarios: is the name of the controller index is the name of the action therefore a view called index should be created.
+
 If everything went well the output should be.
 
-
 When executing the command in the controllers folder we will find a new controller and a new view.
- 
+ ![42](https://user-images.githubusercontent.com/51175101/59083224-26575e80-88bc-11e9-848e-0398fd2bf21a.png)
+
 We are going to program our controller to add, modify, delete and bring all the records of the model to paint them in the view.
+
 12.	 let's program our methods in the controller
- 
+ ![43](https://user-images.githubusercontent.com/51175101/59083252-4129d300-88bc-11e9-8d2e-23cb172aa7d1.png)
 
 13.	We are going to program our view so that it can process all the rows sent by the controller using the @user variable
 
@@ -189,54 +210,94 @@ Open the index.html.erb view
 
 It must be like this
 
- 
+ ![44](https://user-images.githubusercontent.com/51175101/59083264-543ca300-88bc-11e9-999b-ad28d8d45455.png)
 
 We are going to program in such a way that it implements a cycle that iterates over the registers of the @user variable
 the view should look like this.
 
- 
+![45](https://user-images.githubusercontent.com/51175101/59083275-63bbec00-88bc-11e9-8b67-51788123430b.png)
 
 14.	Restart the server open the terminal with the command cd bin and then with the command rails server
+
+![46](https://user-images.githubusercontent.com/51175101/59083304-7c2c0680-88bc-11e9-8098-0ce5b2335ace.png)
  
 Enter in a browser to the url: http://localhost:3000/users/index
+
 You should be able to look at a browser as well as the following image
- 
+
+ ![47](https://user-images.githubusercontent.com/51175101/59083323-8d751300-88bc-11e9-895c-3c15d81ddf75.png)
+
 As we do not have any data in the database, the table appears empty.
+
 You can stop the server by pressing Ctrl + c
+
 to add a new record we must create a new view called new since it must be equal to the controller method. 
+
 we go to the folder views in the folder of users we give right click and select new file
  
+![48](https://user-images.githubusercontent.com/51175101/59083354-a4b40080-88bc-11e9-9dbb-62b486d2f32a.png)
+
 now you must name it as new.html.erb
+
+![49](https://user-images.githubusercontent.com/51175101/59083361-af6e9580-88bc-11e9-8926-04329b34d880.png)
  
 finally we program the view to add a new record and also we will reuse it to edit.
 the view should look like this.
- 
+
+ ![50](https://user-images.githubusercontent.com/51175101/59083383-c614ec80-88bc-11e9-8c96-4bd3b305405d.png)
+
 finally we must update the routes of our project.
+
 we go to the config folder and open the routes file.
+
 the routes should stay like this:
  
+![51](https://user-images.githubusercontent.com/51175101/59083404-df1d9d80-88bc-11e9-93da-024b68d0a743.png)
+
 15.	Restart the server open the terminal with the command cd bin and then with the command rails server
+
 Enter in a browser to the url: http://localhost:3000/users/index
+
 we give in the add link to add a new record. 
- 
+
+ ![52](https://user-images.githubusercontent.com/51175101/59083429-f65c8b00-88bc-11e9-908a-b123ad53b3d0.png)
+
 Our registration form will appear.
+
 Fill in the fields and click on the add button to add it.
  
+![53](https://user-images.githubusercontent.com/51175101/59083445-08d6c480-88bd-11e9-809f-6057f8173420.png)
+
 redirects automatically to the index and will show us the data that we just registered.
  
+![54](https://user-images.githubusercontent.com/51175101/59083476-2441cf80-88bd-11e9-9744-43c6b86b0dc8.png)
+
 Add another record with false data to edit them.
  
+![55](https://user-images.githubusercontent.com/51175101/59083494-33288200-88bd-11e9-9a4f-cab05a2604e2.png)
+
 now we give in the edit link to edit the fields.
 
- 
+ ![56](https://user-images.githubusercontent.com/51175101/59083549-6ff47900-88bd-11e9-8135-61eee189e197.png)
+
 It will show us our form but with the fields that we previously registered.
- 
+
+ ![57](https://user-images.githubusercontent.com/51175101/59083620-b518ab00-88bd-11e9-8ed4-584193773588.png)
+
 edit the fields and we give in the update button.
  
+![58](https://user-images.githubusercontent.com/51175101/59083640-c366c700-88bd-11e9-842b-1e6312f56c8a.png)
+
 If everything is fine, it redirects us to the index showing the updated data
  
+![59](https://user-images.githubusercontent.com/51175101/59083663-d9748780-88bd-11e9-84c2-bc35f52d12c0.png)
+
 and to finish our project we give in the link of delete and automatically we will delete the record.
- 
+
+ ![60](https://user-images.githubusercontent.com/51175101/59083682-eabd9400-88bd-11e9-8186-701e6670861e.png)
+
 If everything works correctly you should automatically delete it and show the existing records
+
+![61](https://user-images.githubusercontent.com/51175101/59083693-f9a44680-88bd-11e9-9dbf-0c71d38af3b4.png)
  
 
