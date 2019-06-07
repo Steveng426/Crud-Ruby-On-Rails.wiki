@@ -2,7 +2,9 @@ CREATE A WEB APPLICATION WITH RUBY ON RAILS
 as prerequisites you need to have installed ruby. Here I will leave the link for you to download http://railsinstaller.org/en 
 ![1](https://user-images.githubusercontent.com/51175101/59076176-555cd880-889a-11e9-80f6-96b3b1bbda67.png)
  in my case, use version 2.3.3 for Windows
+
 we will proceed to open our IDE in this occasion to use visual studio code
+
 1.	Open visual studio code or the IDE with which you will work
 ![2](https://user-images.githubusercontent.com/51175101/59076244-aa005380-889a-11e9-8c7f-76dd829c391e.png) 
 2.	In visual studio code we open a new terminal. we go to the menu bar we give in Terminal then in new terminal or with the shortcut of Ctrl + shift + ñ. if you use another IDE, open a command console either powershell or cmd. 
@@ -18,9 +20,13 @@ we will proceed to open our IDE in this occasion to use visual studio code
  ![6](https://user-images.githubusercontent.com/51175101/59076654-d4531080-889c-11e9-978f-850f226af0a7.png)
 
 In this case, it indicates that the application was created but that we have problems with the gem of sqlite3 which is the default database for rails.
+
 6.	At the moment we are going to deactivate the gem sqllite3 and to execute the command bundle install in the terminal to install all the gems.
+
 In visual studio code first of all we must open the folder of the application that we just created. 
+
 choose the option of Open folder or with the shortcut Ctrl+k+o 
+
 We look for our project folder according to the route that I keep it, we select it and we give it in the option to select folder
  ![7](https://user-images.githubusercontent.com/51175101/59076698-05334580-889d-11e9-80dc-490deb2574a8.png)
 
@@ -38,9 +44,11 @@ we give in saving or with the shortcut of Ctrl + s and execute the command bundl
 
  
 if you get this we will proceed to comment the line 40 of the Gemfile corresponding to the gem of capybara (do not forget to save changes) and execute the command of bundle install again.
+
 at the end it should show up like this
  ![13](https://user-images.githubusercontent.com/51175101/59076895-f39e6d80-889d-11e9-8357-4894bcb34d11.png)
 When executing the bundle install command all the gems that are in the gemfile file will have been installed except sqllite3 and capybara that were commented
+
 We must re-enter the Gemfile file and re-comment the line referring to sqllite3 like this: 
  ![14](https://user-images.githubusercontent.com/51175101/59076963-437d3480-889e-11e9-94f7-952a3a020cf1.png)
 We are ready to execute our application in white, in the terminal we enter the folder bin (cd bin) and execute the command rails server
@@ -72,52 +80,71 @@ In this window you press option 1 and then enter option 2
 ![22](https://user-images.githubusercontent.com/51175101/59077489-6e688800-88a0-11e9-8ef7-8a1a1df9d6db.png)
  
 When the installation is finished, the window can be closed
+
 Having installed the devkit will have changed an environment variable in the operating system that we must later adjust, see how it was:
+
 Enter to this computer (My pc) then you give right click properties
  ![23](https://user-images.githubusercontent.com/51175101/59077915-424e0680-88a2-11e9-82bd-8b396c826e37.png)
 
 will show you something like that
+![24](https://user-images.githubusercontent.com/51175101/59078232-c81e8180-88a3-11e9-806d-29695393d91d.png)
 
 we go to advanced configuration of the system then to variables of environment we select pathy finally in edit 
+![25](https://user-images.githubusercontent.com/51175101/59078266-ec7a5e00-88a3-11e9-88a9-9dbb5222dc7c.png)
+![26](https://user-images.githubusercontent.com/51175101/59078282-0320b500-88a4-11e9-930a-1c15f6566952.png)
 
- 
+As you can see, the devkit folder (C:\Ruby25-x64\bin) is first in priority with respect to the folder of the rails that we had installed before (C:\RailsInstaller\Ruby2.3.3\bin) that means that the operating system will first search for the executables in the folder in the devkit and then in the rails folder.
 
-As you can see, the devkit folder (C: \ Ruby25-x64 \ bin) is first in priority with respect to the folder of the rails that we had installed before (C: \ RailsInstaller \ Ruby2.3.3 \ bin) that means that the operating system will first search for the executables in the folder in the devkit and then in the rails folder.
 Remember that the purpose of having downloaded the devkit is only to download the sqllite and compile it in our machine to use it in our project so later we will change that priority.
+
 You can click on cancel in the windows to close them.
+
 In case it shows you this way, you must select (C: \ Ruby25-x64 \ bin) and give it the option to upload.
+![27](https://user-images.githubusercontent.com/51175101/59078322-382d0780-88a4-11e9-9928-3196397b9626.png)
 
- 
 it should be like this
- 
+
+ ![28](https://user-images.githubusercontent.com/51175101/59078341-4a0eaa80-88a4-11e9-9f9c-b81105f7b5bd.png)
+
 Once this is done, you are given the option to accept.
+
 8.	We are ready to download sqlite and compile it on our machine, open a command console (cmd)
+ ![29](https://user-images.githubusercontent.com/51175101/59078938-036e7f80-88a7-11e9-89c0-35fba068e873.png)
 
-
- 
 go to the path where you save your project and execute the following command ridk exec pacman -S mingw-w64-x86_64-dlfcn
+
 I will ask you if you want to continue, tell her that S
+![30](https://user-images.githubusercontent.com/51175101/59078964-226d1180-88a7-11e9-922e-5ace06c5194f.png)
+
  
 If everything went well you should have left 100% for all tasks.
+
 You can now close the command console
+
 9.	Enter the visual studio code and make sure you are located in the project folder
+![31](https://user-images.githubusercontent.com/51175101/59079009-6bbd6100-88a7-11e9-91a6-6c21da435e75.png)
+
  
 Let's run the following command in the terminal to add the gem of sqllite 3: gem install sqlite3 -v 1.4.0
+
 It should show like this
- 
+ ![32](https://user-images.githubusercontent.com/51175101/59079031-7d9f0400-88a7-11e9-9e1e-549e06e66695.png)
+
 So far we have installed the gem of sqllite3 in our project. We are going to prove that it continues to work correctly, for that it closes visual studio code. We are going to change the execution order of the environment variables:
 
 Enter to this computer (My pc) then you give right click properties
- 
+  ![23](https://user-images.githubusercontent.com/51175101/59077915-424e0680-88a2-11e9-82bd-8b396c826e37.png)
 
 will show you something like that
- 
+ ![24](https://user-images.githubusercontent.com/51175101/59078232-c81e8180-88a3-11e9-806d-29695393d91d.png)
+
 we go to advanced configuration of the system then to variables of environment we select pathy finally in edit 
+![25](https://user-images.githubusercontent.com/51175101/59078266-ec7a5e00-88a3-11e9-88a9-9dbb5222dc7c.png)
 We are going to change the order of the execution of the environment variables, select the variable of the path of the lanes (C:\RailsInstaller\Ruby2.3.3\bin) and click on the upload button to locate it before the kit variable (C:\Ruby25-x64\bin)
- 
+ ![33](https://user-images.githubusercontent.com/51175101/59079135-dbcbe700-88a7-11e9-80b1-c5a23a10321f.png)
+
 It should look like this:
 
- 
 Click on accept in all windows and reopen visual studio code.
  
 Being in the project route let's run the server again   cd bin   after rails server
